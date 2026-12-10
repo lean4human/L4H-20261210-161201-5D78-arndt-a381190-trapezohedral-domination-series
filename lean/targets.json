@@ -24,6 +24,30 @@
           "value": "这一有理生成函数给出每个阶数的偏方面体图中连通极小支配子集的精确个数。"
         }
       },
+      "review": {
+        "boundary_cases": "All three degrees below the OEIS starting index receive zero. The cyclic successor wraps at n−1. The squared denominator has constant coefficient one.",
+        "correspondence": {
+          "conclusion": "The ordinary series of the counts in every degree from three is the displayed rational series, with the stated numerator and squared denominator.",
+          "correspondence": "Use alpha and beta for the apex labels and Fin n in each rim family. The natural cardinal of admissible sets supplies the rational coefficients, and multiplication by the inverse encodes the source fraction.",
+          "definitions": "The graph is an alternating cyclic rim with two apices attached to their own label families. The admissible sets dominate the full graph, are inclusion-minimal among dominating sets, and induce a connected graph.",
+          "hypotheses": "The graph order n is an integer at least three, the cyclic indices run over all residues, and all vertices carry distinct labels. The coefficient ring is rational formal power series.",
+          "reviewer": "site-review-Ww_aA5uZgEkJ76j8HdhP8ZD8jVPBMXCqha-kgIvs-Gk",
+          "scope": "The audit covers the original A381190 FORMULA conjecture for all orders with the zero extension. The neighboring sequence counts and archive follow-ups have their own source coordinates.",
+          "source_statement": "The fixed primary text is OEIS A381190 revision 16, using the sequence name at line 131, OFFSET at line 184 and the signed conjectured formula at line 238."
+        },
+        "dependencies": "The frozen target imports Mathlib for Fin, simple graphs, sets, cardinals and power series. The source cites Egolf and Furst for the graph. The existing solution is attributable to Trureturing at the pinned revision.",
+        "domains": "Finite labelled simple graphs at all integral orders n ≥ 3. The formal identity lives in PowerSeries ℚ and its index is a natural degree.",
+        "evidence": {
+          "audit_sha256": "71c149f8299de1f98cc13faa96f4864605359ab4c881a81336ed81bd7d74c304",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e2a8fd3fdf000a82c5bc9412d9453a85afe690922fe90762a6af6d61ffbed960"
+        },
+        "nonvacuity": "Every counted graph has two apices and a finite rim, so the subset count is defined. In the OEIS source the first reported count is six at n=3.",
+        "preparer": "site-publication-08ca08f0c9fb099f6ba6c84bb2378d518d11ff9e",
+        "reviewer": "site-review-Ww_aA5uZgEkJ76j8HdhP8ZD8jVPBMXCqha-kgIvs-Gk",
+        "source_sha256": "a210a9fd9f385135f818b3b11f62ea1954f45ce1b0ebf640dd9c82be00a5d340",
+        "target_digest": "dbb0589b7f77b32a86ff3c30aa39a8b67251e736637bc78b748a30528b5bd72b"
+      },
       "source": {
         "authors": [
           "Joerg Arndt"
@@ -34,7 +58,7 @@
         "revision": "08ca08f0c9fb099f6ba6c84bb2378d518d11ff9e",
         "sha256": "a210a9fd9f385135f818b3b11f62ea1954f45ce1b0ebf640dd9c82be00a5d340"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dbb0589b7f77b32a86ff3c30aa39a8b67251e736637bc78b748a30528b5bd72b"
     }
   }
