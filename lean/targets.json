@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-161201-5D78-arndt-a381190-trapezohedral-domination-series",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ be the number of vertex subsets of the $n$-trapezohedral graph that dominate the graph, are inclusion-minimal among all dominating subsets, and induce a connected graph. Count each labelled subset once. Prove the ordinary formal power series identity over $\\mathbb{Q}$\n\n$$\nA(x)=\\sum_{n\\ge 3}a(n)x^n\n=\\frac{-2x^3(4x^5+8x^4+4x^3-9x^2-8x-3)}{(x^3+x^2-1)^2}.\n$$",
+          "title": "Arndt’s OEIS A381190 conjecture on trapezohedral domination",
+          "value": "The rational generating function gives the exact number of connected minimal dominating subsets for every size of the trapezohedral graph."
+        },
+        "zh": {
+          "statement": "设 $a(n)$ 为 $n$ 阶偏方面体图中满足下列条件的顶点子集数：该集合支配全图，在所有支配集中按包含关系极小，且其诱导子图连通。每个带标号子集各计一次。证明下列有理系数普通形式幂级数恒等式：\n\n$$\nA(x)=\\sum_{n\\ge 3}a(n)x^n\n=\\frac{-2x^3(4x^5+8x^4+4x^3-9x^2-8x-3)}{(x^3+x^2-1)^2}.\n$$",
+          "title": "Arndt 关于偏方面体图支配集的 OEIS A381190 猜想",
+          "value": "这一有理生成函数给出每个阶数的偏方面体图中连通极小支配子集的精确个数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joerg Arndt"
+        ],
+        "locator": "OEIS A381190, FORMULA, the “Conjectured g.f.” line signed by Joerg Arndt on 7 January 2026. The sequence name specifies the count and OFFSET is 3,1.",
+        "path": "README.md",
+        "prior_credit": "Joerg Arndt proposed the formula in OEIS A381190. Eric W. Weisstein authored the entry. Trureturing later proved the complete identity over rational formal power series, including the labelled subset counts in all degrees and the zero prefix.",
+        "revision": "08ca08f0c9fb099f6ba6c84bb2378d518d11ff9e",
+        "sha256": "a210a9fd9f385135f818b3b11f62ea1954f45ce1b0ebf640dd9c82be00a5d340"
+      },
+      "state": "preparing",
+      "target_digest": "dbb0589b7f77b32a86ff3c30aa39a8b67251e736637bc78b748a30528b5bd72b"
+    }
+  }
 }
