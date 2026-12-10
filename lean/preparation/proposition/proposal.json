@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 3$, the graph has distinct vertices $\\alpha,\\beta,a_0,\\ldots,a_{n-1},b_0,\\ldots,b_{n-1}$. For every $i$ modulo $n$, its edges are $\\{a_i,b_i\\}$, $\\{b_i,a_{i+1}\\}$, $\\{\\alpha,a_i\\}$, and $\\{\\beta,b_i\\}$.",
+      "id": "labelled-graph",
+      "lean_fragment": "inductive A381190Vertex (n : ℕ)\n  | alpha : A381190Vertex n\n  | beta : A381190Vertex n\n  | a : Fin n → A381190Vertex n\n  | b : Fin n → A381190Vertex n\n  deriving DecidableEq, Fintype\n\ndef a381190Adj {n : ℕ} : A381190Vertex n → A381190Vertex n → Prop\n  | .alpha, .a _ => True\n  | .a _, .alpha => True\n  | .beta, .b _ => True\n  | .b _, .beta => True\n  | .a i, .b j => i = j ∨ i = finRotate n j\n  | .b j, .a i => i = j ∨ i = finRotate n j\n  | _, _ => False\n\ndef a381190Graph (n : ℕ) : SimpleGraph (A381190Vertex n) where\n  Adj := a381190Adj\n  symm := ⟨by intro u v; cases u <;> cases v <;> simp [a381190Adj]⟩\n  loopless := ⟨by intro u; cases u <;> simp [a381190Adj]⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set dominates if each vertex belongs to it or has a neighbor in it.",
+      "id": "closed-domination",
+      "lean_fragment": "def a381190Dominates {V : Type} (G : SimpleGraph V) (S : Set V) : Prop :=\n  ∀ v, v ∈ S ∨ ∃ w ∈ S, G.Adj v w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every proper subset of a minimal dominating set fails to dominate.",
+      "id": "inclusion-minimality",
+      "lean_fragment": "∀ T : Set V, T ⊂ S → ¬ a381190Dominates G T",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "are inclusion-minimal among all dominating subsets, and induce a connected graph.",
+      "id": "induced-connectedness",
+      "lean_fragment": "(G.induce S).Connected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Count each labelled subset once.",
+      "id": "subset-count-and-offset",
+      "lean_fragment": "noncomputable def a381190Count (n : ℕ) : ℕ :=\n  if 3 ≤ n then Nat.card {S : Set (A381190Vertex n) // a381190Admissible (a381190Graph n) S}\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficients in degrees zero, one, and two are zero.",
+      "id": "zero-prefix",
+      "lean_fragment": "noncomputable def a381190Count (n : ℕ) : ℕ :=\n  if 3 ≤ n then Nat.card {S : Set (A381190Vertex n) // a381190Admissible (a381190Graph n) S}\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The squared denominator has value $1$ at $x=0$, so it is invertible in $\\mathbb{Q}[[x]]$.",
+      "id": "denominator-unit",
+      "lean_fragment": "((PowerSeries.X^3 + PowerSeries.X^2 - 1)^2)⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA(x)=\\sum_{n\\ge 3}a(n)x^n\n=\\frac{-2x^3(4x^5+8x^4+4x^3-9x^2-8x-3)}{(x^3+x^2-1)^2}.\n$$",
+      "id": "full-series-identity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  PowerSeries.mk (fun n => (a381190Count n : ℚ)) =\n    -2 * PowerSeries.X^3 * (4 * PowerSeries.X^5 + 8 * PowerSeries.X^4 +\n      4 * PowerSeries.X^3 - 9 * PowerSeries.X^2 - 8 * PowerSeries.X - 3) *\n      ((PowerSeries.X^3 + PowerSeries.X^2 - 1)^2)⁻¹",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-08ca08f0c9fb099f6ba6c84bb2378d518d11ff9e",
+  "reading": {
+    "en": {
+      "contribution": "The target defines the graph and counts its labelled admissible subsets. It states one identity in rational formal power series with the original polynomial, squared denominator and zero prefix.",
+      "credit": "Joerg Arndt proposed the formula on 7 January 2026. Eric W. Weisstein authored OEIS A381190. The fixed Trureturing declaration actual_series proves the full identity.",
+      "motivation": "The OEIS sequence counts connected inclusion-minimal dominating subsets of each labelled trapezohedral graph. Arndt asks for its ordinary generating series in a fixed rational form.",
+      "statement": "Let $a(n)$ be the number of vertex subsets of the $n$-trapezohedral graph that dominate the graph, are inclusion-minimal among all dominating subsets, and induce a connected graph. Count each labelled subset once. Prove the ordinary formal power series identity over $\\mathbb{Q}$\n\n$$\nA(x)=\\sum_{n\\ge 3}a(n)x^n\n=\\frac{-2x^3(4x^5+8x^4+4x^3-9x^2-8x-3)}{(x^3+x^2-1)^2}.\n$$",
+      "title": "Arndt’s OEIS A381190 conjecture on trapezohedral domination"
+    },
+    "zh": {
+      "contribution": "Lean 目标定义图和带标号子集计数，并在有理形式幂级数环中，把含低三次零系数的计数级数与原猜想中的有理式相等。",
+      "credit": "Joerg Arndt 于 2026 年 1 月 7 日提出该公式。Eric W. Weisstein 撰写 OEIS 条目。Trureturing 固定提交的 actual_series 给出完整证明。",
+      "motivation": "OEIS A381190 数列记录各阶带标号偏方面体图的连通极小支配子集个数，Arndt 为其普通生成级数提出了一个明确的有理式。",
+      "statement": "设 $a(n)$ 为 $n$ 阶偏方面体图中满足下列条件的顶点子集数：该集合支配全图，在所有支配集中按包含关系极小，且其诱导子图连通。每个带标号子集各计一次。证明下列有理系数普通形式幂级数恒等式：\n\n$$\nA(x)=\\sum_{n\\ge 3}a(n)x^n\n=\\frac{-2x^3(4x^5+8x^4+4x^3-9x^2-8x-3)}{(x^3+x^2-1)^2}.\n$$",
+      "title": "Arndt 关于偏方面体图支配集的 OEIS A381190 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-161201-5D78-arndt-a381190-trapezohedral-domination-series",
+  "review_scope": {
+    "boundary_cases": "All three degrees below the OEIS starting index receive zero. The cyclic successor wraps at n−1. The squared denominator has constant coefficient one.",
+    "correspondence": {
+      "conclusion": "The ordinary series of the counts in every degree from three is the displayed rational series, with the stated numerator and squared denominator.",
+      "correspondence": "Use alpha and beta for the apex labels and Fin n in each rim family. The natural cardinal of admissible sets supplies the rational coefficients, and multiplication by the inverse encodes the source fraction.",
+      "definitions": "The graph is an alternating cyclic rim with two apices attached to their own label families. The admissible sets dominate the full graph, are inclusion-minimal among dominating sets, and induce a connected graph.",
+      "hypotheses": "The graph order n is an integer at least three, the cyclic indices run over all residues, and all vertices carry distinct labels. The coefficient ring is rational formal power series.",
+      "reviewer": "site-review-Ww_aA5uZgEkJ76j8HdhP8ZD8jVPBMXCqha-kgIvs-Gk",
+      "scope": "The audit covers the original A381190 FORMULA conjecture for all orders with the zero extension. The neighboring sequence counts and archive follow-ups have their own source coordinates.",
+      "source_statement": "The fixed primary text is OEIS A381190 revision 16, using the sequence name at line 131, OFFSET at line 184 and the signed conjectured formula at line 238."
+    },
+    "dependencies": "The frozen target imports Mathlib for Fin, simple graphs, sets, cardinals and power series. The source cites Egolf and Furst for the graph. The existing solution is attributable to Trureturing at the pinned revision.",
+    "domains": "Finite labelled simple graphs at all integral orders n ≥ 3. The formal identity lives in PowerSeries ℚ and its index is a natural degree.",
+    "nonvacuity": "Every counted graph has two apices and a finite rim, so the subset count is defined. In the OEIS source the first reported count is six at n=3.",
+    "preparer": "site-publication-08ca08f0c9fb099f6ba6c84bb2378d518d11ff9e",
+    "reviewer": "site-review-Ww_aA5uZgEkJ76j8HdhP8ZD8jVPBMXCqha-kgIvs-Gk",
+    "source_sha256": "a210a9fd9f385135f818b3b11f62ea1954f45ce1b0ebf640dd9c82be00a5d340",
+    "target_digest": "dbb0589b7f77b32a86ff3c30aa39a8b67251e736637bc78b748a30528b5bd72b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joerg Arndt"
+    ],
+    "locator": "OEIS A381190, FORMULA, the “Conjectured g.f.” line signed by Joerg Arndt on 7 January 2026. The sequence name specifies the count and OFFSET is 3,1.",
+    "path": "README.md",
+    "prior_credit": "Joerg Arndt proposed the formula in OEIS A381190. Eric W. Weisstein authored the entry. Trureturing later proved the complete identity over rational formal power series, including the labelled subset counts in all degrees and the zero prefix.",
+    "revision": "08ca08f0c9fb099f6ba6c84bb2378d518d11ff9e",
+    "sha256": "a210a9fd9f385135f818b3b11f62ea1954f45ce1b0ebf640dd9c82be00a5d340"
+  },
+  "source_digest": "a210a9fd9f385135f818b3b11f62ea1954f45ce1b0ebf640dd9c82be00a5d340",
+  "sources": {
+    "README.md": {
+      "sha256": "a210a9fd9f385135f818b3b11f62ea1954f45ce1b0ebf640dd9c82be00a5d340"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ninductive A381190Vertex (n : ℕ)\n  | alpha : A381190Vertex n\n  | beta : A381190Vertex n\n  | a : Fin n → A381190Vertex n\n  | b : Fin n → A381190Vertex n\n  deriving DecidableEq, Fintype\n\ndef a381190Adj {n : ℕ} : A381190Vertex n → A381190Vertex n → Prop\n  | .alpha, .a _ => True\n  | .a _, .alpha => True\n  | .beta, .b _ => True\n  | .b _, .beta => True\n  | .a i, .b j => i = j ∨ i = finRotate n j\n  | .b j, .a i => i = j ∨ i = finRotate n j\n  | _, _ => False\n\ndef a381190Graph (n : ℕ) : SimpleGraph (A381190Vertex n) where\n  Adj := a381190Adj\n  symm := ⟨by intro u v; cases u <;> cases v <;> simp [a381190Adj]⟩\n  loopless := ⟨by intro u; cases u <;> simp [a381190Adj]⟩\n\ndef a381190Dominates {V : Type} (G : SimpleGraph V) (S : Set V) : Prop :=\n  ∀ v, v ∈ S ∨ ∃ w ∈ S, G.Adj v w\n\ndef a381190Admissible {V : Type} (G : SimpleGraph V) (S : Set V) : Prop :=\n  (a381190Dominates G S ∧ ∀ T : Set V, T ⊂ S → ¬ a381190Dominates G T) ∧\n    (G.induce S).Connected\n\nnoncomputable def a381190Count (n : ℕ) : ℕ :=\n  if 3 ≤ n then Nat.card {S : Set (A381190Vertex n) // a381190Admissible (a381190Graph n) S}\n  else 0\n\ndef wishpool_target_prop : Prop :=\n  PowerSeries.mk (fun n => (a381190Count n : ℚ)) =\n    -2 * PowerSeries.X^3 * (4 * PowerSeries.X^5 + 8 * PowerSeries.X^4 +\n      4 * PowerSeries.X^3 - 9 * PowerSeries.X^2 - 8 * PowerSeries.X - 3) *\n      ((PowerSeries.X^3 + PowerSeries.X^2 - 1)^2)⁻¹\n",
+    "state": "preparing",
+    "target_digest": "dbb0589b7f77b32a86ff3c30aa39a8b67251e736637bc78b748a30528b5bd72b"
+  },
+  "target_id": "proposition"
+}
