@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The successor wraps from n−1 to zero, closing the rim. Trapezohedral counting starts at order three.",
+      "clause": "labelled-graph",
+      "conclusion": "The Lean graph has exactly the four undirected edge families in the frozen text, with no loops.",
+      "definitions": "The vertex constructors give two distinct apex labels and two disjoint rim families. The successor edge joins b at j to a at finRotate n j.",
+      "dependencies": "The correspondence uses Fin n, finRotate and SimpleGraph. The graph citation is Egolf and Furst, Definition 3.6, as located in the fixed archive.",
+      "hypotheses": "The only graph condition in use is the order bound at the count. The adjacency definition lists both orientations and excludes all other constructor pairs.",
+      "nonvacuity": "At order three both apex labels and six rim labels occur, yielding a graph on eight vertices.",
+      "quantifiers": "Every integer order at least three is used, and the rim rules apply to every residue index in Fin n.",
+      "scope_and_credit": "Egolf and Furst supply the graph background. Arndt is credited for the separate OEIS series conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A selected vertex satisfies the first branch even though the graph has no loops. An empty selection cannot dominate a graph with an apex.",
+      "clause": "closed-domination",
+      "conclusion": "S dominates precisely when every vertex satisfies the membership or neighbor alternative in the frozen definition.",
+      "definitions": "Closed domination is represented by direct membership of v in S or adjacency from v to a member of S.",
+      "dependencies": "The definition uses SimpleGraph.Adj on the full graph, with membership witnessing the closed part of the closed neighborhood.",
+      "hypotheses": "The definition applies to any vertex subset of the simple graph and requires no additional condition on a subset.",
+      "nonvacuity": "Taking all vertices satisfies the membership branch for every vertex, so domination has witnesses at each counted order.",
+      "quantifiers": "For each vertex v of the full graph, the alternative neighbor w is quantified inside the chosen set.",
+      "scope_and_credit": "OEIS names the dominating-set count. The frozen archive specifies closed domination and cites Mynhardt and Roux for background.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A set equal to S is outside the strict comparison. The empty subset is covered whenever it is proper.",
+      "clause": "inclusion-minimality",
+      "conclusion": "The conjunction gives inclusion-minimality within the family of all dominating sets, exactly as the frozen text states.",
+      "definitions": "Strict inclusion expresses a proper subset. The separate conjunct a381190Dominates G S requires S itself to dominate.",
+      "dependencies": "The inner predicate is the same a381190Dominates defined on the full graph. Induced connectivity appears in a separate conjunct.",
+      "hypotheses": "The only premise on a tested subset T is T ⊂ S. Its induced connectivity plays no role in this quantifier.",
+      "nonvacuity": "The full finite vertex set dominates. The finite family of dominating subsets therefore has inclusion-minimal members.",
+      "quantifiers": "Lean universally quantifies over every vertex set T. Every strict subset of S must fail the domination predicate.",
+      "scope_and_credit": "The fixed archive records absolute inclusion minimality. Mynhardt and Roux provide the literature location for its general background.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty S fails domination in each counted graph. The two apex constructors ensure that the ambient vertex type is inhabited.",
+      "clause": "induced-connectedness",
+      "conclusion": "The counted set S induces a connected graph, matching the extra connectedness condition in the manuscript.",
+      "definitions": "G.induce S is the induced graph whose vertices are the members of S and whose edges are inherited from G.",
+      "dependencies": "The predicate uses SimpleGraph.induce and its Connected predicate together with the minimal domination conjunction.",
+      "hypotheses": "S must dominate and satisfy all-proper-subset minimality before it qualifies with its induced graph connected.",
+      "nonvacuity": "The archived OEIS table gives six admissible sets at order three, exhibiting a positive source count.",
+      "quantifiers": "Connectedness is checked on every candidate S counted, alongside the two conditions concerning domination.",
+      "scope_and_credit": "Connectedness is part of the OEIS A381190 sequence name and is applied to the selected labelled subset in the fixed archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree three uses the first counted branch. At degrees zero, one and two the explicit other branch returns zero.",
+      "clause": "subset-count-and-offset",
+      "conclusion": "Each admissible labelled set contributes one count. The subtype preserves all label choices and contains no quotient operation.",
+      "definitions": "Nat.card counts the subtype of admissible sets. A vertex set is one object with its admissibility supplied as a proof.",
+      "dependencies": "The cardinal uses the labelled vertex type, the graph and the complete admissibility predicate immediately above it.",
+      "hypotheses": "The counted branch requires 3 ≤ n and a381190Admissible. The vertex type is finite, with two apices and two Fin n families.",
+      "nonvacuity": "A finite vertex type gives finitely many sets and consequently a finite cardinal. OEIS records six at the initial counted order.",
+      "quantifiers": "For each natural degree at least three, the subtype ranges over all sets of labelled vertices of the graph at that degree.",
+      "scope_and_credit": "The sequence name and OFFSET 3,1 identify the counting problem. The fixed archive gives the labelled multiplicity convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The three zero degrees precede n=3, which uses the actual graph count rather than the zero branch.",
+      "clause": "zero-prefix",
+      "conclusion": "The series coefficients at degrees zero, one and two are zero on the counting side, as prescribed by the frozen manuscript.",
+      "definitions": "a381190Count is the coefficient count, extended by zero in its branch below the graph-order threshold.",
+      "dependencies": "PowerSeries.mk reads the coefficient function in every natural degree and the natural zero casts to rational zero.",
+      "hypotheses": "When 3 ≤ n fails, Lean uses the zero branch independently of any adjacency or admissibility computation.",
+      "nonvacuity": "The zero-prefix clause has three concrete degrees, and the first subsequent degree is within the count domain.",
+      "quantifiers": "Every degree n is a natural number. Exactly degrees zero, one and two fall below the threshold three.",
+      "scope_and_credit": "The zero prefix is the extension of the OEIS offset to a formal series and is explicit in the frozen and upstream statements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Only the coefficient at degree zero is needed for invertibility. The square makes that coefficient positive one.",
+      "clause": "denominator-unit",
+      "conclusion": "The denominator is invertible in the rational formal power series ring, giving the meaning of the Lean inverse.",
+      "definitions": "Substituting zero in x cubed plus x squared minus one leaves minus one, whose square is one.",
+      "dependencies": "The target uses the PowerSeries inverse. The fixed upstream declaration checks the constant term and applies mul_inv_cancel.",
+      "hypotheses": "The coefficient domain is the rational field. The constant coefficient one is a unit in that domain.",
+      "nonvacuity": "The concrete constant coefficient one meets the unit criterion, so the displayed fraction gives a well-defined series.",
+      "quantifiers": "The denominator is a single fixed formal series and its value at zero is the degree-zero coefficient.",
+      "scope_and_credit": "The squared denominator occurs in Arndt’s signed OEIS formula. The frozen manuscript states its formal interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality includes degrees zero, one and two and every degree at least three, with the first populated term at degree three.",
+      "clause": "full-series-identity",
+      "conclusion": "Lean reproduces the common factor −2X³, all six inner polynomial coefficients with their signs and powers, and the squared denominator.",
+      "definitions": "PowerSeries.mk is applied to the rational cast of the labelled-subset count. The right side is a polynomial times an inverse.",
+      "dependencies": "The target uses PowerSeries.mk and the power-series variable X, the rational coefficient coercion and formal multiplication by an inverse.",
+      "hypotheses": "The counting side starts at graph order three and has the stipulated zero prefix. Formal division uses the unit denominator.",
+      "nonvacuity": "The coefficient function is defined in each degree and the formal denominator is invertible. The fixed OEIS source supplies a concrete initial count.",
+      "quantifiers": "There is one equality of rational formal power series, hence equality in every natural degree at once.",
+      "scope_and_credit": "Joerg Arndt proposed the formula on 7 January 2026. Eric W. Weisstein authored the OEIS entry. Trureturing supplies the subsequent proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e2a8fd3fdf000a82c5bc9412d9453a85afe690922fe90762a6af6d61ffbed960",
+  "repository": "lean4human/L4H-20261210-161201-5D78-arndt-a381190-trapezohedral-domination-series",
+  "reviewer_operation": "site-review-Ww_aA5uZgEkJ76j8HdhP8ZD8jVPBMXCqha-kgIvs-Gk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed OEIS text gives one signed conjectured generating function, together with the sequence name and starting offset. The manuscript spells out the labelled graph, closed domination, full inclusion minimality, induced connectedness, zero prefix and formal division. Every item is anchored to the frozen Lean definition or equality. The independent neighboring sequence pointers and the archive’s research-audit topics have their own source coordinates.",
+  "source_digest": "a210a9fd9f385135f818b3b11f62ea1954f45ce1b0ebf640dd9c82be00a5d340",
+  "target_id": "proposition"
+}
