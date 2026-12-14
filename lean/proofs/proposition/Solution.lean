@@ -64,12 +64,21 @@ private theorem a381190Card_admissible {V W : Type} {G : SimpleGraph V}
       exact hMin U ((proper U S).mp hProper) ((a381190Dominates_preimage e U).mp hSubDom)
   exact Nat.card_congr (pullback.subtypeEquiv (fun S => (admissible S).symm)).symm
 
+private theorem a381190Admissible_iff (n : ℕ)
+    (S : Set (TrapezohedralMinimalDomination.Vertex n)) :
+    a381190Admissible (TrapezohedralMinimalDomination.graph n) S ↔
+      TrapezohedralMinimalDomination.Admissible S := by
+  unfold a381190Admissible TrapezohedralMinimalDomination.Admissible
+    a381190Dominates SimpleGraph.IsDominating
+  rfl
+
 private theorem a381190Count_eq (n : ℕ) :
     a381190Count n = TrapezohedralMinimalDomination.actualCount n := by
   by_cases hn : 3 ≤ n
-  · simpa only [a381190Count, TrapezohedralMinimalDomination.actualCount, if_pos hn] using
-      a381190Card_admissible (a381190GraphIso n)
-  · simp only [a381190Count, TrapezohedralMinimalDomination.actualCount, if_neg hn]
+  · simp only [a381190Count, TrapezohedralMinimalDomination.actualCount, hn, ite_true]
+    refine (a381190Card_admissible (a381190GraphIso n)).trans ?_
+    exact Nat.card_congr (Equiv.subtypeEquivRight (a381190Admissible_iff n))
+  · simp only [a381190Count, TrapezohedralMinimalDomination.actualCount, hn, ite_false]
 
 theorem wishpool_solution : wishpool_target_prop := by
   simpa only [wishpool_target_prop, a381190Count_eq, TrapezohedralDominationSeries.actualSeries] using
